@@ -41,6 +41,19 @@ def check_files(target_dir, expected):
     assert result == expected_content
 
 
+def test_lower_keys_recurses_into_lists_without_changing_source():
+    source = {"History": [{"CreatedBy": "RUN Echo", "Args": [{"Name": "Foo"}]}]}
+    assert utils.lower_keys(source) == {
+        "history": [{"createdby": "RUN Echo", "args": [{"name": "Foo"}]}]
+    }
+    assert source == {"History": [{"CreatedBy": "RUN Echo", "Args": [{"Name": "Foo"}]}]}
+
+
+def test_lower_keys_handles_nested_lists_and_scalar_values():
+    source = {"Layers": [[{"Size": 0}], [], None, False, "Unchanged"]}
+    assert utils.lower_keys(source) == {"layers": [[{"size": 0}], [], None, False, "Unchanged"]}
+
+
 class TestUtils(testcase.FileBasedTesting):
     test_data_dir = os.path.join(os.path.dirname(__file__), "data")
 
