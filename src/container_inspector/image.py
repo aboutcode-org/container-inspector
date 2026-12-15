@@ -169,8 +169,8 @@ class ConfigMixin(object):
         """
         data = utils.lower_keys(data)
 
-        config = data.get("config", {})
-        container_config = data.get("container_config", {})
+        config = data.get("config") or {}
+        container_config = data.get("container_config") or {}
 
         return dict(
             docker_version=data.get("docker_version"),

@@ -19,6 +19,18 @@ from utilities import check_expected
 class TestImages(FileBasedTesting):
     test_data_dir = os.path.join(os.path.dirname(__file__), "data")
 
+    def test_null_config_preserves_container_labels(self):
+        data = {"config": None, "container_config": {"Labels": {"name": "demo"}}}
+        result = Image.from_config_data(data)
+        assert result["author"] is None
+        assert result["labels"] == {"name": "demo"}
+
+    def test_null_container_config_preserves_config(self):
+        data = {"config": {"Author": "demo", "Labels": {"id": "123"}}, "container_config": None}
+        result = Image.from_config_data(data)
+        assert result["author"] == "demo"
+        assert result["labels"] == {"id": "123"}
+
     def test_Image(self):
         try:
             Image()
