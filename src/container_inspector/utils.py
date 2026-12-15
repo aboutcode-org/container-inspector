@@ -243,9 +243,11 @@ def lower_keys(mapping):
     >>> lower_keys({'baZ': 'Amd64', 'Foo': {'Bar': {'ABC': 'bAr'}}})
     {'baz': 'Amd64', 'foo': {'bar': {'abc': 'bAr'}}}
     """
-    new_mapping = {}
-    for key, value in mapping.items():
+    def lower_value(value):
+        if isinstance(value, list):
+            return [lower_value(item) for item in value]
         if isinstance(value, dict):
-            value = lower_keys(value)
-        new_mapping[key.lower()] = value
-    return new_mapping
+            return lower_keys(value)
+        return value
+
+    return {key.lower(): lower_value(value) for key, value in mapping.items()}
