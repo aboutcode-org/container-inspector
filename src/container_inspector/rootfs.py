@@ -316,9 +316,9 @@ def find_root(
             if depth > max_depth:
                 if TRACE:
                     logger.debug(
-                        f"    find_root: max_depth={max_depth!r}, depth={depth!r} returning None"
+                        f"    find_root: max_depth={max_depth!r}, depth={depth!r} skipping directory"
                     )
-                return
+                continue
 
         matches = len(set(dirs + files) & root_paths)
         if TRACE:
