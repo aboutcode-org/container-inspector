@@ -20,4 +20,4 @@ def is_image_or_layer_id(s):
     """
     Return True if the string `s` looks like a layer ID e.g. a SHA256-like id.
     """
-    return re(r"^[a-f0-9]{64}$", re.IGNORECASE).match(s)
+    return re.compile(r"^[a-f0-9]{64}$", re.IGNORECASE).match(s)
